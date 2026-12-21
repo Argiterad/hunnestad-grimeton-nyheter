@@ -461,5 +461,41 @@
     "organizer": "Lokalt Ledd Utveckling Halland i samarbete med Varbergs kommun",
     "url": "https://www.facebook.com/events/2902960220076615/",
     "note": "Fri fika. Begränsat antal platser, anmälan via formulär: https://forms.gle/9HZfLwyW5mN5BpqSA"
+  },
+  {
+    "id": "slowbugg-jonas-rebecca-grimeton-2027-04-03",
+    "title": "Slowbugg med Jonas och Rebecca",
+    "date": "2027-04-03",
+    "endDate": "2027-04-04",
+    "time": "Lör 10.00 – sön 15.00",
+    "section": "kultur",
+    "place": "Grimetons Bygdegård, Broåsvägen 4, Grimeton",
+    "organizer": "Varberg Dansar",
+    "url": "https://www.facebook.com/events/1171258375550918/",
+    "note": "Pris och anmälan framgår inte."
+  },
+  {
+    "id": "helgkurs-bugg-grundniva-grimeton-2027-04-24",
+    "title": "Helgkurs i bugg på grundnivå",
+    "date": "2027-04-24",
+    "endDate": "2027-04-25",
+    "time": "Lör 10.00 – sön 15.00",
+    "section": "kultur",
+    "place": "Grimetons Bygdegård, Broåsvägen 4, Grimeton",
+    "organizer": "Varberg Dansar",
+    "url": "https://www.facebook.com/events/1887958405729603/",
+    "note": "Pris och anmälan framgår inte."
+  },
+  {
+    "id": "helgkurs-fox-grundniva-grimeton-2027-05-15",
+    "title": "Helgkurs i fox på grundnivå",
+    "date": "2027-05-15",
+    "endDate": "2027-05-16",
+    "time": "Lör 10.00 – sön 15.00",
+    "section": "kultur",
+    "place": "Grimetons Bygdegård, Broåsvägen 4, Grimeton",
+    "organizer": "Varberg Dansar",
+    "url": "https://www.facebook.com/events/1040584111766858/",
+    "note": "Pris och anmälan framgår inte."
   }
 ]
