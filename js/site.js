@@ -1,8 +1,7 @@
 const SECTION_ORDER = ["Samhälle", "Näringsliv", "Sport", "Kultur", "Debatt", "Tips"];
 const SECTIONS = new Set(SECTION_ORDER);
-const HOME_DESKTOP_PUFFS = 5;
+const HOME_DESKTOP_PUFFS = 6;
 const HOME_MOBILE_ROWS = 9;
-const HOME_PUFF_SECTIONS = ["Samhälle", "Näringsliv", "Sport", "Kultur", "Debatt"];
 const ZONE = "Europe/Stockholm";
 
 const FALLBACK_EXAMPLE = {
@@ -207,18 +206,7 @@ function byline(item) {
 }
 
 function selectPuffs(real, lead) {
-  const pool = homeNews(real);
-  const puffs = [];
-  for (const section of HOME_PUFF_SECTIONS) {
-    const next = pool.find((item) => item.id !== lead.id && item.section === section);
-    if (next) puffs.push(next);
-  }
-  for (const item of pool) {
-    if (puffs.length >= HOME_DESKTOP_PUFFS) break;
-    if (item.id === lead.id || puffs.some((puff) => puff.id === item.id)) continue;
-    puffs.push(item);
-  }
-  return puffs.slice(0, HOME_DESKTOP_PUFFS);
+  return homeNews(real).filter((item) => item.id !== lead.id).slice(0, HOME_DESKTOP_PUFFS);
 }
 
 function relatedItems(items, current) {
@@ -321,7 +309,7 @@ function renderStory(item, items) {
 
 function renderPuff(item) {
   const article = document.createElement("article");
-  article.className = item.imageUrl ? "puff puff--thumb" : "puff";
+  article.className = "puff";
   const link = document.createElement("a");
   link.className = "js-artikel";
   link.href = articleHref(item.id);
@@ -331,13 +319,13 @@ function renderPuff(item) {
   copy.append(el("h2", null, item.title));
   copy.append(el("p", "ingress", shorten(item.summary, 140)));
   copy.append(el("p", "byline", byline(item)));
-  link.append(copy);
   const img = makeImage(item, "");
   if (img) {
     img.width = 240;
     img.height = 180;
     link.append(img);
   }
+  link.append(copy);
   article.append(link);
   return article;
 }
