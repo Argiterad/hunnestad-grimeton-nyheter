@@ -8,6 +8,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 const pages = [
   'index',
   'artikel',
+  'nyheter',
   'samhalle',
   'naringsliv',
   'ekonomi',

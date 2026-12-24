@@ -21,6 +21,7 @@ npm run dev
 
 - Startsida, med artikel som egen adress och som panel på stor skärm
 - Artikel
+- Nyheter, alla nyheter utom tips, de senaste först
 - Samhälle, Näringsliv, Sport, Kultur, Debatt, Tips (samma sektionsmall)
 - Program
 - Om redaktionen, annonsera, integritet

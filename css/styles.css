@@ -397,6 +397,55 @@ h1, h2, h3 { transition: color 120ms ease; }
   .puffs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Fem puffar på stor skärm: 3 + 2 från 1100 px, 2 + 2 + en bred puff därunder. Inga tomma luckor. */
+@media (min-width: 801px) {
+  .puffs:has(> .puff:nth-child(5):last-child) > .puff:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .puffs:has(> .puff:nth-child(5):last-child) > .puff:last-child.puff--thumb a {
+    grid-template-columns: minmax(0, 1fr) 12rem;
+  }
+
+  .puffs:has(> .puff:nth-child(5):last-child) > .puff:last-child img {
+    width: 12rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .puffs:has(> .puff:nth-child(5):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .puffs:has(> .puff:nth-child(5):last-child) > .puff {
+    grid-column: span 2;
+  }
+
+  .puffs:has(> .puff:nth-child(5):last-child) > .puff:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .puffs:has(> .puff:nth-child(5):last-child) > .puff:last-child.puff--thumb a {
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
+  }
+
+  .puffs:has(> .puff:nth-child(5):last-child) > .puff:last-child img {
+    width: 6.5rem;
+  }
+}
+
+.all-news-more { margin-top: 1.4rem; }
+
+.all-news-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 0;
+  color: var(--brick);
+}
+
+.story-list .kicker { margin: 0 0 0.2rem; }
+
 .m-news { display: none; }
 
 .annons {

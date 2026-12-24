@@ -1,5 +1,7 @@
 const SECTION_ORDER = ["Samhälle", "Näringsliv", "Sport", "Kultur", "Debatt", "Tips"];
 const SECTIONS = new Set(SECTION_ORDER);
+const HOME_DESKTOP_PUFFS = 5;
+const HOME_MOBILE_ROWS = 9;
 const HOME_PUFF_SECTIONS = ["Samhälle", "Näringsliv", "Sport", "Kultur", "Debatt"];
 const ZONE = "Europe/Stockholm";
 
@@ -212,11 +214,11 @@ function selectPuffs(real, lead) {
     if (next) puffs.push(next);
   }
   for (const item of pool) {
-    if (puffs.length >= 4) break;
+    if (puffs.length >= HOME_DESKTOP_PUFFS) break;
     if (item.id === lead.id || puffs.some((puff) => puff.id === item.id)) continue;
     puffs.push(item);
   }
-  return puffs.slice(0, 4);
+  return puffs.slice(0, HOME_DESKTOP_PUFFS);
 }
 
 function relatedItems(items, current) {
@@ -386,7 +388,7 @@ function renderHome(data) {
     const rows = home.length
       ? [...home.filter((item) => item.id !== lead.id), ...data.examples]
       : data.examples.filter((item) => item.id !== lead.id);
-    listHost.replaceChildren(...rows.map((item) => {
+    listHost.replaceChildren(...rows.slice(0, HOME_MOBILE_ROWS).map((item) => {
       const li = document.createElement("li");
       const time = document.createElement("time");
       time.dateTime = item.publishedAt;
@@ -406,6 +408,15 @@ function renderHome(data) {
       li.append(time, link);
       return li;
     }));
+    listHost.hidden = listHost.childElementCount === 0;
+  }
+
+  const moreHost = document.querySelector("[data-all-news-more]");
+  if (moreHost) {
+    const shown = (leadHost && leadHost.querySelector("a") ? 1 : 0)
+      + (puffHost && !puffHost.hidden ? puffHost.childElementCount : 0)
+      + (listHost ? listHost.childElementCount : 0);
+    moreHost.hidden = shown === 0;
   }
 }
 
@@ -413,12 +424,14 @@ function renderSection(data) {
   const main = document.querySelector("[data-section]");
   if (!main) return;
   const section = main.dataset.section;
+  const allNews = main.hasAttribute("data-all-news");
   const status = main.querySelector("[data-section-status]");
   const leadHost = main.querySelector("[data-section-lead]");
   const listHost = main.querySelector("[data-section-list]");
+  const inSection = (item) => (allNews ? !item.tip && item.section !== "Tips" : item.section === section);
   const rows = [
-    ...data.real.filter((item) => item.section === section),
-    ...data.examples.filter((item) => item.section === section),
+    ...data.real.filter(inSection),
+    ...data.examples.filter(inSection),
   ];
   if (!rows.length) {
     if (leadHost) {
@@ -428,7 +441,7 @@ function renderSection(data) {
     if (listHost) listHost.replaceChildren();
     if (status) {
       status.hidden = false;
-      status.textContent = `Inga notiser i ${section} just nu.`;
+      status.textContent = allNews ? "Inga nyheter just nu." : `Inga notiser i ${section} just nu.`;
     }
     return;
   }
@@ -461,6 +474,7 @@ function renderSection(data) {
       link.className = "js-artikel";
       link.href = articleHref(item.id);
       link.textContent = item.title;
+      if (allNews) div.append(el("p", "kicker", kickerText(item)));
       div.append(link, el("p", null, shorten(item.summary, 180)));
       li.append(time, div);
       return li;
