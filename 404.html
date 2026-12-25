@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supernytt har flyttat</title>
+  <link rel="canonical" href="https://supernytt.github.io/">
+  <meta http-equiv="refresh" content="2; url=https://supernytt.github.io/">
+  <script>
+    (function () {
+      var p = "/hunnestad-grimeton-nyheter";
+      var path = location.pathname;
+      if (path === p) { path = "/"; }
+      else if (path.indexOf(p + "/") === 0) { path = path.slice(p.length); }
+      if (path.charAt(0) !== "/") { path = "/" + path; }
+      location.replace("https://supernytt.github.io/" + path.slice(1) + location.search + location.hash);
+    })();
+  </script>
+</head>
+<body>
+  <h1>Supernytt har flyttat</h1>
+  <p>Supernytt Grimeton &amp; Hunnestad finns nu på en ny adress. Du skickas dit automatiskt.</p>
+  <p><a id="flytt" href="https://supernytt.github.io/">Supernytt har flyttat</a></p>
+  <script>
+    (function () {
+      var p = "/hunnestad-grimeton-nyheter";
+      var path = location.pathname;
+      if (path === p) { path = "/"; }
+      else if (path.indexOf(p + "/") === 0) { path = path.slice(p.length); }
+      if (path.charAt(0) !== "/") { path = "/" + path; }
+      document.getElementById("flytt").href = "https://supernytt.github.io/" + path.slice(1) + location.search + location.hash;
+    })();
+  </script>
+</body>
+</html>
